@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="contact_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <link rel="stylesheet" type="text/css"
+                    href="/contact_reports/static/src/css/style.css" />
+                <!-- <t t-call="web.external_layout"> -->
+                <t t-call="web.basic_layout">
+
+                    <div style="margin:0px 0px 0px 0px; font-family: nazanin; font-size: 13px;"
+                        dir="RTL">
+                        <table style="direction: rtl; margin-bottom: 20px; font-size: 13px;"
+                            dir="RTL">
+                            <tr style="border-style: hidden;">
+                                <td style="width:20%;border-style: hidden;"></td>
+                                <td
+                                    style="width: 50%;border-style: hidden; text-align: center;vertical-align: middle;
+ font-weight: bold; font-size:20px;font-family: titr">
+                                    گزارش کارت مشتری </td>
+                                <td style="width:30%;border-style: hidden;">
+                                    <table align="left" style="width:90%;">
+                                        <tr>
+                                            <td>تاریخ: </td>
+                                            <td>
+                                                <span
+                                                    t-esc="context_timestamp(datetime.datetime.now()).strftime('%Y-%m-%d %H:%M')" />
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-sm" dir="RTL">
+                            <tr>
+                                <td>نام مشتری: </td>
+                                <td>
+                                    <span t-esc="o.name" />
+                                </td>
+                            </tr>
+                        </table>
+                        <table class="table table-sm" dir="RTL">
+                            <tr>
+                                <th
+                                    style="width:4%;">
+                                    ردیف
+                                </th>
+                                <th
+                                    style="width:6%;">
+                                    تاریخ
+                                </th>
+                                <th
+                                    style="width:32%;">
+                                    نوع سند
+                                </th>
+                                <th
+                                    style="width:5%;">
+                                    شماره سند
+                                </th>
+                                <th
+                                    style="width:7%;">
+                                    بدهکار
+                                </th>
+                                <th
+                                    style="width:5%;">
+                                    بستانکار
+                                </th>
+                                <!-- <th
+                                    style="width:8%;">
+                                    مانده هر سند
+                                </th> -->
+                                <th
+                                    style="width:8%;">
+                                    مانده تجمیعی
+                                </th>
+
+                            </tr>
+                            <t t-set="i" t-value="1" />
+                            <t t-set="amount_aggregate_residual_sum" t-value="0" />
+                            <t t-if="o.get_account_move_line_ids()">
+                                <tr t-foreach="o.get_account_move_line_ids()" t-as="t">
+                                    <td>
+                                        <span t-esc="i" />
+                                        <t t-set="i" t-value="i+1" />
+                                    </td>
+                                    <td>
+                                        <span t-field="t.date" />
+                                    </td>
+                                    <td>
+                                        <span t-field="t.move_name" />
+                                    </td>
+                                    <td>
+                                        <span t-field="t.name" />
+                                    </td>
+                                    <td>
+                                        <span t-field="t.debit" />
+                                    </td>
+                                    <td>
+                                        <span t-field="t.credit" />
+                                    </td>
+                                    <!-- <td>
+                                        <span t-field="t.amount_residual_currency" />
+                                    </td> -->
+                                    <td>
+                                        <span t-field="t.amount_aggregate_residual" />
+                                        <t t-set="amount_aggregate_residual_sum"
+                                            t-value="amount_aggregate_residual_sum + t.amount_aggregate_residual" />
+                                    </td>
+                                </tr>
+                            </t>
+                            <tr>
+
+                                <td colspan="6" class="products-td"
+                                    style="width:50%;">
+                                    جمع کل
+                                </td>
+                                <td class="products-td">
+                                    <span t-esc="'{0:,.0f}'.format(amount_aggregate_residual_sum)" />
+                                </td>
+                            </tr>
+                        </table>
+                        <table align="right" style="width:100%;height:100px;">
+                            <tr>
+                                <td style="width:30%;">
+                                    <p>امضاء تهیه کننده:</p>
+                                </td>
+                                <td style="width:30%;">
+                                    <p>امضاء تایید کننده:</p>
+                                </td>
+                                <td style="width:30%;">
+                                    <p>امضاء تصویب کننده:</p>
+                                </td>
+                            </tr>
+                        </table>
+                        <div class="footer o_background_footer">
+                            <div class="text-center">
+                                <div t-if="report_type == 'pdf'" class="text-muted"> Page: <span
+                                        class="page" /> of <span class="topage" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

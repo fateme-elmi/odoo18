@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+        <record id="paperformat_report_contact" model="report.paperformat">
+        <field name="name">Contact Paper Format</field>
+        <field name="default" eval="True" />
+        <field name="format">A4</field>
+        <field name="page_height">0</field>
+        <field name="page_width">0</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">10</field>
+        <field name="margin_bottom">10</field>
+        <field name="margin_left">5</field>
+        <field name="margin_right">5</field>
+        <field name="header_line" eval="False" />
+        <field name="header_spacing">20</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_contact_template" model="ir.actions.report">
+        <field name="name">Contact Report (Colleague)</field>
+        <field name="model">res.partner</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">contact_reports.contact_report</field>
+        <field name="report_file">contact_reports.contact_report</field>
+        <field name="print_report_name">'Contact - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="base.model_res_partner"/>
+        <field name="paperformat_id" ref="paperformat_report_contact" />
+        <field name="binding_type">report</field>
+    </record>
+
+
+</odoo>

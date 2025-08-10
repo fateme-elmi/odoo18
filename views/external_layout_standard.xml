@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+   <!--STANDARD Layout-->
+   <!--Inherited the standard external layout for changing company address position-->
+   <template id="custom_standard_external_layout"
+             inherit_id="web.external_layout_standard">
+       <!--report header-->
+       <xpath expr="//div[1]" position="replace"><div></div>
+        </xpath>
+   </template>
+</odoo>

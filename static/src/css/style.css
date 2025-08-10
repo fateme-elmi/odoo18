@@ -1,0 +1,35 @@
+ @font-face {
+     font-family: 'titr';
+     src: url('/sale_order_report/static/src/fonts/BTitr.ttf') format('truetype');
+ }
+
+ @font-face {
+     font-family: 'nazanin';
+     src: url('/sale_order_report/static/src/fonts/BNazanin.ttf') format('truetype');
+ }
+
+ table {
+     width: 100%;
+     border: 1px solid black;
+     text-align: center;
+ }
+
+ td {
+     /* border-style: hidden; */
+     padding: 6px;
+ }
+
+ .products-td {
+     text-align: center;
+     border: 1px solid black;
+     border-color: black;
+ }
+
+ th {
+     border-radius: 10px;
+     border: 2px solid black;
+     vertical-align: middle;
+     text-align: center;
+     font-family: titr;
+     padding: 6px;
+ }
